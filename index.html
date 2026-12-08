@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing Test — Revnik9z</title>
+<style>body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px}main{max-width:640px;width:100%}h1{text-align:center}.sub{color:#9da7b3;text-align:center}#sentence{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;font-size:19px;line-height:1.7;margin:16px 0}textarea{width:100%;box-sizing:border-box;background:#0d1117;border:1px solid #30363d;color:#e6edf3;border-radius:8px;padding:14px;font-size:17px;min-height:100px;resize:vertical}button{background:#238636;color:#fff;border:0;border-radius:8px;padding:12px 24px;font-size:16px;margin:6px 6px 6px 0;cursor:pointer}button.secondary{background:#21262d;color:#e6edf3}#timer{font-size:36px;font-weight:700;text-align:center}#result{font-size:20px;text-align:center;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin-top:16px;display:none}a{color:#58a6ff;text-decoration:none}footer{margin-top:32px;color:#9da7b3;font-size:14px;text-align:center}</style>
+</head><body><main>
+<h1>⌨️ Typing Test</h1><p class="sub">Digite a frase em 60 segundos e veja sua velocidade e precisão.</p>
+<div id="timer">60s</div>
+<div id="sentence"></div>
+<textarea id="input" placeholder="Comece a digitar aqui…" oninput="onType()" disabled></textarea>
+<div><button onclick="startTest()">Começar teste</button><button class="secondary" onclick="newSentence()">Nova frase</button></div>
+<div id="result"></div>
+</main><footer><a href="https://github.com/Revnik9z">Revnik9z</a></footer>
+<script>
+const sentences=[
+'O sol nasceu cedo e iluminou a cidade inteira com uma luz dourada e tranquila.',
+'A prática constante é o caminho mais seguro para melhorar em qualquer habilidade.',
+'Um bom livro pode mudar a forma como vemos o mundo ao nosso redor.',
+'A tecnologia conecta pessoas que estão a milhares de quilômetros de distância.',
+'Aprender algo novo todos os dias mantém a mente ativa e curiosa.',
+'O café da manhã é a refeição mais importante para começar bem o dia.',
+'A música tem o poder de acalmar a mente e animar o coração.',
+'Viajar é uma das melhores formas de conhecer novas culturas e pessoas.',
+'Um jardim bem cuidado precisa de água, sol e muita paciência.',
+'A leitura antes de dormir ajuda a relaxar e a ter sonhos melhores.',
+'O trabalho em equipe faz com que grandes projetos se tornem possíveis.',
+'A chuva caiu durante a noite e deixou o ar fresco pela manhã.'
+];
+let current='',started=false,timeLeft=60,timer=null;
+function newSentence(){current=sentences[Math.floor(Math.random()*sentences.length)];document.getElementById('sentence').textContent=current;document.getElementById('input').value='';document.getElementById('result').style.display='none'}
+function startTest(){newSentence();const inp=document.getElementById('input');inp.disabled=false;inp.focus();started=true;timeLeft=60;document.getElementById('timer').textContent='60s';document.getElementById('result').style.display='none';clearInterval(timer);timer=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=timeLeft+'s';if(timeLeft<=0)finish()},1000)}
+function onType(){if(!started)startTest()}
+function finish(){
+ clearInterval(timer);started=false;document.getElementById('input').disabled=true;
+ const typed=document.getElementById('input').value;
+ let correct=0;for(let i=0;i<typed.length;i++)if(typed[i]===current[i])correct++;
+ const acc=typed.length?Math.round(correct/typed.length*100):0;
+ const words=typed.trim()?typed.trim().split(/\s+/).length:0;
+ const wpm=words; // 60 seconds = 1 minute
+ const r=document.getElementById('result');
+ r.style.display='block';
+ r.innerHTML='<strong>Resultado:</strong><br>Velocidade: '+wpm+' palavras por minuto (WPM)<br>Precisão: '+acc+'%<br>Caracteres digitados: '+typed.length+' ('+correct+' corretos)';
+}
+newSentence();
+</script></body></html>
